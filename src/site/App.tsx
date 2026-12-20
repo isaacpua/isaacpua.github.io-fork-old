@@ -55,19 +55,6 @@ type Live = {
 
 const data = live as unknown as Live;
 
-const LANG_COLORS: Record<string, string> = {
-  TypeScript: '#3178c6',
-  JavaScript: '#f1e05a',
-  Python: '#3572A5',
-  Python3: '#3572A5',
-  Java: '#b07219',
-  C: '#555555',
-  'C++': '#f34b7d',
-  Swift: '#F05138',
-  HTML: '#e34c26',
-  Go: '#00ADD8',
-};
-
 // Short descriptions for repos that have none on GitHub.
 const REPO_NOTES: Record<string, string> = {
   ThePennFlowers:
@@ -99,7 +86,7 @@ function Metric({ text }: { text: string }) {
         i % 2 ? (
           <strong
             key={i}
-            className="font-semibold text-zinc-900 dark:text-zinc-100"
+            className="font-medium text-zinc-900 dark:text-zinc-100"
           >
             {p}
           </strong>
@@ -124,28 +111,21 @@ function useTheme() {
 
 function Section({
   id,
-  eyebrow,
   title,
   aside,
   children,
 }: {
   id: string;
-  eyebrow: string;
   title: string;
   aside?: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="py-14 sm:py-20">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">
-            {eyebrow}
-          </p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">
-            {title}
-          </h2>
-        </div>
+    <section id={id} className="py-16 sm:py-20">
+      <div className="mb-8 flex flex-wrap items-baseline justify-between gap-3">
+        <h2 className="text-2xl font-medium tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">
+          {title}
+        </h2>
         {aside}
       </div>
       {children}
@@ -154,11 +134,11 @@ function Section({
 }
 
 const card =
-  'rounded-2xl border border-zinc-200 bg-white/70 dark:border-zinc-800 dark:bg-zinc-900/60';
+  'rounded-2xl border border-zinc-900/[0.08] bg-white dark:border-white/[0.08] dark:bg-zinc-900';
 
 function Tag({ children }: { children: ReactNode }) {
   return (
-    <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 text-xs text-zinc-600 dark:border-zinc-700/80 dark:bg-zinc-800/60 dark:text-zinc-300">
+    <span className="rounded-md bg-zinc-100 px-2 py-0.5 text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
       {children}
     </span>
   );
@@ -178,7 +158,7 @@ function ExternalLink({
       href={href}
       target="_blank"
       rel="noreferrer"
-      className={`inline-flex items-center gap-1 transition-colors hover:text-emerald-600 dark:hover:text-emerald-400 ${className}`}
+      className={`inline-flex items-center gap-1.5 transition-colors hover:text-emerald-700 dark:hover:text-emerald-400 ${className}`}
     >
       {children}
     </a>
@@ -190,10 +170,7 @@ function Nav() {
   return (
     <header className="sticky top-0 z-20 border-b border-zinc-200/70 bg-zinc-50/80 backdrop-blur-md dark:border-zinc-800/70 dark:bg-zinc-950/80">
       <nav className="mx-auto flex h-14 max-w-5xl items-center justify-between px-5">
-        <a
-          href="#top"
-          className="font-semibold tracking-tight text-zinc-900 dark:text-zinc-50"
-        >
+        <a href="#top" className="font-medium text-zinc-900 dark:text-zinc-50">
           Isaac Pua
         </a>
         <div className="flex items-center gap-1 text-sm text-zinc-600 dark:text-zinc-400">
@@ -252,66 +229,59 @@ function Hero() {
   ];
 
   return (
-    <section id="top" className="pt-14 pb-10 sm:pt-20">
-      <div className="flex flex-col gap-8 sm:flex-row sm:items-center">
+    <section id="top" className="pt-16 pb-12 sm:pt-24">
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
         <img
           src={profile.photo}
           alt="Isaac Pua"
-          width={128}
-          height={128}
-          className="h-28 w-28 shrink-0 rounded-full object-cover ring-4 ring-white shadow-lg sm:h-32 sm:w-32 dark:ring-zinc-900"
+          width={112}
+          height={112}
+          className="h-24 w-24 shrink-0 rounded-full object-cover ring-1 ring-zinc-900/10 sm:h-28 sm:w-28 dark:ring-white/10"
         />
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            Incoming SWE Intern at Dell Technologies
-          </p>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl dark:text-zinc-50">
+          <h1 className="text-4xl font-medium tracking-tight text-zinc-900 sm:text-5xl dark:text-zinc-50">
             {profile.name}
           </h1>
-          <p className="mt-1 text-sm text-zinc-500">
+          <p className="mt-2 text-sm text-zinc-500">
             {profile.fullName} · <FiMapPin className="inline -mt-0.5" />{' '}
             {profile.location}
           </p>
         </div>
       </div>
 
-      <p className="mt-8 max-w-3xl text-xl leading-relaxed text-zinc-800 sm:text-2xl dark:text-zinc-200">
+      <p className="mt-8 max-w-3xl text-xl leading-relaxed text-zinc-900 sm:text-2xl dark:text-zinc-100">
         {profile.headline}
       </p>
       <p className="mt-4 max-w-3xl leading-relaxed text-zinc-600 dark:text-zinc-400">
         {profile.summary}
       </p>
 
-      <div className="mt-8 flex flex-wrap items-center gap-2">
+      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
         <a
           href={profile.resumeUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-emerald-500"
+          className="inline-flex h-11 items-center gap-2 rounded-lg bg-emerald-700 px-5 text-sm font-medium text-white transition-colors hover:bg-emerald-600 active:scale-[0.98]"
         >
           <FiFileText /> View resume
         </a>
-        {socials.map((s) => (
-          <a
-            key={s.label}
-            href={s.href}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-white"
-          >
-            {s.icon} {s.label}
-          </a>
-        ))}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+          {socials.map((s) => (
+            <ExternalLink key={s.label} href={s.href}>
+              <span className="text-zinc-400 dark:text-zinc-500">{s.icon}</span>
+              {s.label}
+            </ExternalLink>
+          ))}
+        </div>
       </div>
 
-      <dl className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 sm:grid-cols-4 dark:border-zinc-800 dark:bg-zinc-800">
+      <dl className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-zinc-900/[0.08] bg-zinc-900/[0.08] sm:grid-cols-4 dark:border-white/[0.08] dark:bg-white/[0.08]">
         {stats.map((s) => (
           <div key={s.label} className="bg-white px-5 py-4 dark:bg-zinc-900">
-            <dd className="text-2xl font-semibold tracking-tight text-zinc-900 tabular-nums dark:text-zinc-50">
+            <dd className="text-3xl font-medium tracking-tight text-zinc-900 tabular-nums dark:text-zinc-50">
               {s.value}
             </dd>
-            <dt className="mt-0.5 text-xs text-zinc-500">{s.label}</dt>
+            <dt className="mt-1 text-sm text-zinc-500">{s.label}</dt>
           </div>
         ))}
       </dl>
@@ -321,11 +291,7 @@ function Hero() {
 
 function Experience() {
   return (
-    <Section
-      id="experience"
-      eyebrow="Experience"
-      title="Where I've built things"
-    >
+    <Section id="experience" title="Experience">
       <ol className="relative space-y-10 border-l border-zinc-200 pl-6 sm:pl-8 dark:border-zinc-800">
         {experience.map((e) => (
           <li key={e.company + e.dates} className="relative">
@@ -335,13 +301,13 @@ function Experience() {
               }`}
             />
             <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-              <h3 className="font-semibold text-zinc-900 dark:text-zinc-50">
+              <h3 className="font-medium text-zinc-900 dark:text-zinc-50">
                 {e.role} <span className="font-normal text-zinc-400">·</span>{' '}
-                <span className="text-zinc-700 dark:text-zinc-300">
+                <span className="text-zinc-600 dark:text-zinc-300">
                   {e.company}
                 </span>
                 {e.upcoming && (
-                  <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 align-middle text-[11px] font-medium text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                  <span className="ml-2 align-baseline text-xs font-normal text-emerald-700 dark:text-emerald-400">
                     Upcoming
                   </span>
                 )}
@@ -375,27 +341,16 @@ function Experience() {
 
 function Projects() {
   return (
-    <Section
-      id="projects"
-      eyebrow="Featured projects"
-      title="Things I'm proud of"
-    >
+    <Section id="projects" title="Projects">
       <div className="grid gap-5 md:grid-cols-2">
-        {projects.map((p, i) => (
+        {projects.map((p) => (
           <article
             key={p.title}
             className={`${card} group flex flex-col overflow-hidden`}
           >
-            <div
-              className={`h-1.5 ${
-                i % 2 === 0
-                  ? 'bg-gradient-to-r from-sky-500 via-indigo-500 to-violet-500'
-                  : 'bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500'
-              }`}
-            />
             <div className="flex flex-1 flex-col p-6">
               <p className="font-mono text-xs text-zinc-500">{p.context}</p>
-              <h3 className="mt-1.5 text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+              <h3 className="mt-2 text-lg font-medium tracking-tight text-zinc-900 dark:text-zinc-50">
                 {p.title}
               </h3>
               <ul className="mt-3 flex-1 space-y-2 text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400">
@@ -428,48 +383,47 @@ function Projects() {
 
 function Achievements() {
   return (
-    <Section id="awards" eyebrow="Achievements" title="Competitions & awards">
-      <div className="grid gap-4 md:grid-cols-3">
+    <Section id="awards" title="Awards">
+      <ul
+        className={`${card} divide-y divide-zinc-900/[0.08] dark:divide-white/[0.08]`}
+      >
         {achievements.map((a) => (
-          <a
-            key={a.title}
-            href={a.url}
-            target="_blank"
-            rel="noreferrer"
-            className={`${card} group p-5 transition-colors hover:border-zinc-300 dark:hover:border-zinc-700`}
-          >
-            <span
-              className={`inline-flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold ${
-                a.place === '1st'
-                  ? 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'
-                  : 'bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
-              }`}
+          <li key={a.title}>
+            <a
+              href={a.url}
+              target="_blank"
+              rel="noreferrer"
+              className="group grid gap-1 px-6 py-5 transition-colors hover:bg-zinc-50 sm:grid-cols-[64px_1fr_auto] sm:items-baseline sm:gap-6 dark:hover:bg-white/[0.03]"
             >
-              {a.place}
-            </span>
-            <h3 className="mt-4 font-semibold leading-snug text-zinc-900 dark:text-zinc-50">
-              {a.title}
-            </h3>
-            <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400">
-              <Metric text={a.detail} />
-            </p>
-            <p className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-zinc-500 group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
-              Read on LinkedIn <FiArrowUpRight />
-            </p>
-          </a>
+              <span className="font-mono text-sm text-zinc-500 tabular-nums">
+                {a.place}
+              </span>
+              <span>
+                <span className="block font-medium text-zinc-900 dark:text-zinc-50">
+                  {a.title}
+                </span>
+                <span className="mt-1 block text-sm text-zinc-600 dark:text-zinc-400">
+                  <Metric text={a.detail} />
+                </span>
+              </span>
+              <span className="inline-flex items-center gap-1 text-sm text-zinc-500 transition-colors group-hover:text-emerald-700 dark:group-hover:text-emerald-400">
+                LinkedIn <FiArrowUpRight />
+              </span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </Section>
   );
 }
 
 function About() {
   return (
-    <Section id="about" eyebrow="Education & skills" title="Toolkit">
+    <Section id="about" title="Education and skills">
       <div className="grid gap-5 lg:grid-cols-5">
         <div className={`${card} p-6 lg:col-span-2`}>
           <p className="font-mono text-xs text-zinc-500">{education.dates}</p>
-          <h3 className="mt-1.5 font-semibold text-zinc-900 dark:text-zinc-50">
+          <h3 className="mt-2 font-medium text-zinc-900 dark:text-zinc-50">
             {education.school}
           </h3>
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
@@ -490,7 +444,7 @@ function About() {
               href={education.leadershipUrl}
               target="_blank"
               rel="noreferrer"
-              className="underline decoration-zinc-300 underline-offset-2 hover:text-emerald-600 dark:decoration-zinc-600 dark:hover:text-emerald-400"
+              className="underline decoration-zinc-300 underline-offset-2 transition-colors hover:text-emerald-700 dark:decoration-zinc-600 dark:hover:text-emerald-400"
             >
               {education.leadershipOrg}
             </a>
@@ -519,10 +473,10 @@ function About() {
 function StatBox({ value, label }: { value: string; label: string }) {
   return (
     <div>
-      <p className="text-2xl font-semibold tracking-tight text-zinc-900 tabular-nums dark:text-zinc-50">
+      <p className="text-2xl font-medium tracking-tight text-zinc-900 tabular-nums dark:text-zinc-50">
         {value}
       </p>
-      <p className="text-xs text-zinc-500">{label}</p>
+      <p className="mt-1 text-sm text-zinc-500">{label}</p>
     </div>
   );
 }
@@ -535,11 +489,11 @@ function GitHub() {
   const activeDays = gh.days.filter(([, c]) => c > 0).length;
 
   return (
-    <div className="space-y-5">
-      <div className={`${card} p-6`}>
+    <div className={card}>
+      <div className="p-6">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <h3 className="flex items-center gap-2 font-semibold text-zinc-900 dark:text-zinc-50">
-            <FaGithub className="text-lg" /> GitHub
+          <h3 className="flex items-center gap-2 font-medium text-zinc-900 dark:text-zinc-50">
+            <FaGithub className="text-zinc-400 dark:text-zinc-500" /> GitHub
           </h3>
           <ExternalLink
             href={profile.links.github}
@@ -564,71 +518,71 @@ function GitHub() {
           label={`${gh.totalContributions} GitHub contributions in the last year`}
         />
         {langTotal > 0 && (
-          <div className="mt-6">
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-500">
-              {gh.languages.map((l) => (
-                <span key={l.name} className="inline-flex items-center gap-1.5">
-                  <span
-                    className="h-2 w-2 rounded-full"
-                    style={{ background: LANG_COLORS[l.name] ?? '#a1a1aa' }}
-                  />
-                  {l.name}
-                  <span className="text-zinc-400">
-                    {l.count} {l.count === 1 ? 'repo' : 'repos'}
-                  </span>
-                </span>
-              ))}
-            </div>
-          </div>
+          <p className="mt-4 text-sm text-zinc-500">
+            {gh.languages.map((l) => `${l.name} ${l.count}`).join(' · ')}{' '}
+            <span className="text-zinc-400">repos by language</span>
+          </p>
         )}
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="divide-y divide-zinc-900/[0.08] border-t border-zinc-900/[0.08] dark:divide-white/[0.08] dark:border-white/[0.08]">
         {gh.repos.map((r) => (
-          <a
-            key={r.name}
-            href={r.url}
-            target="_blank"
-            rel="noreferrer"
-            className={`${card} group flex flex-col p-5 transition-colors hover:border-zinc-300 dark:hover:border-zinc-700`}
-          >
-            <div className="flex items-start justify-between gap-2">
-              <h4 className="font-mono text-sm font-medium break-all text-zinc-900 group-hover:text-emerald-600 dark:text-zinc-100 dark:group-hover:text-emerald-400">
+          <li key={r.name}>
+            <a
+              href={r.url}
+              target="_blank"
+              rel="noreferrer"
+              className="group grid gap-1 px-6 py-4 transition-colors hover:bg-zinc-50 sm:grid-cols-[220px_1fr_auto] sm:items-baseline sm:gap-6 dark:hover:bg-white/[0.03]"
+            >
+              <span className="font-mono text-sm break-all text-zinc-900 transition-colors group-hover:text-emerald-700 dark:text-zinc-100 dark:group-hover:text-emerald-400">
                 {r.name}
-              </h4>
-              <FiArrowUpRight className="mt-0.5 shrink-0 text-zinc-400" />
-            </div>
-            <p className="mt-2 line-clamp-3 flex-1 text-sm text-zinc-600 dark:text-zinc-400">
-              {r.description || REPO_NOTES[r.name] || ''}
-            </p>
-            <div className="mt-4 flex items-center gap-4 text-xs text-zinc-500">
-              {r.language && (
-                <span className="inline-flex items-center gap-1.5">
-                  <span
-                    className="h-2 w-2 rounded-full"
-                    style={{ background: LANG_COLORS[r.language] ?? '#a1a1aa' }}
-                  />
-                  {r.language}
-                </span>
-              )}
-              {r.stars > 0 && (
-                <span className="inline-flex items-center gap-1">
-                  <FaStar /> {r.stars}
-                </span>
-              )}
-              {r.forks > 0 && (
-                <span className="inline-flex items-center gap-1">
-                  <FaCodeBranch /> {r.forks}
-                </span>
-              )}
-              <span className="ml-auto">{monthYear(r.pushedAt)}</span>
-            </div>
-          </a>
+              </span>
+              <span className="line-clamp-2 text-sm text-zinc-600 dark:text-zinc-400">
+                {r.description || REPO_NOTES[r.name] || ''}
+              </span>
+              <span className="flex items-center gap-4 font-mono text-xs text-zinc-500 tabular-nums sm:justify-end">
+                {r.language && <span>{r.language}</span>}
+                {r.stars > 0 && (
+                  <span className="inline-flex items-center gap-1">
+                    <FaStar /> {r.stars}
+                  </span>
+                )}
+                {r.forks > 0 && (
+                  <span className="inline-flex items-center gap-1">
+                    <FaCodeBranch /> {r.forks}
+                  </span>
+                )}
+                <span>{monthYear(r.pushedAt)}</span>
+              </span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
+
+// Neutral steps for the difficulty mix: easy light, hard dark.
+const DIFF = [
+  {
+    key: 'easy',
+    label: 'Easy',
+    cls: 'stroke-zinc-300 dark:stroke-zinc-600',
+    bar: 'bg-zinc-300 dark:bg-zinc-600',
+  },
+  {
+    key: 'medium',
+    label: 'Medium',
+    cls: 'stroke-zinc-500 dark:stroke-zinc-400',
+    bar: 'bg-zinc-500 dark:bg-zinc-400',
+  },
+  {
+    key: 'hard',
+    label: 'Hard',
+    cls: 'stroke-zinc-800 dark:stroke-zinc-200',
+    bar: 'bg-zinc-800 dark:bg-zinc-200',
+  },
+] as const;
 
 function Ring({
   solved,
@@ -639,38 +593,33 @@ function Ring({
 }) {
   const r = 52;
   const c = 2 * Math.PI * r;
-  const segs = [
-    { n: solved.easy, color: '#1cbaba' },
-    { n: solved.medium, color: '#ffb800' },
-    { n: solved.hard, color: '#f63737' },
-  ];
   // Arcs show the mix of difficulties among solved problems.
   let offset = 0;
   return (
-    <div className="relative h-36 w-36 shrink-0">
+    <div className="relative h-32 w-32 shrink-0">
       <svg viewBox="0 0 128 128" className="h-full w-full -rotate-90">
         <circle
           cx="64"
           cy="64"
           r={r}
           fill="none"
-          strokeWidth="9"
+          strokeWidth="8"
           className="stroke-zinc-100 dark:stroke-zinc-800"
         />
-        {segs.map((s, i) => {
-          const len = solved.all ? (s.n / solved.all) * c : 0;
+        {DIFF.map((d) => {
+          const n = solved[d.key];
+          const len = solved.all ? (n / solved.all) * c : 0;
           const el = (
             <circle
-              key={i}
+              key={d.key}
               cx="64"
               cy="64"
               r={r}
               fill="none"
-              stroke={s.color}
-              strokeWidth="9"
+              strokeWidth="8"
+              className={d.cls}
               strokeDasharray={`${Math.max(len - 3, 0)} ${c}`}
               strokeDashoffset={-offset}
-              strokeLinecap="round"
             />
           );
           offset += len;
@@ -678,12 +627,10 @@ function Ring({
         })}
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-3xl font-semibold tracking-tight text-zinc-900 tabular-nums dark:text-zinc-50">
+        <span className="text-3xl font-medium tracking-tight text-zinc-900 tabular-nums dark:text-zinc-50">
           {solved.all}
         </span>
-        <span className="text-[11px] text-zinc-500">
-          of {nf.format(total)} solved
-        </span>
+        <span className="text-xs text-zinc-500">of {nf.format(total)}</span>
       </div>
     </div>
   );
@@ -693,16 +640,6 @@ function LeetCode() {
   const lc = data.leetcode;
   if (!lc) return null;
   const end = lc.fetchedAt.slice(0, 10);
-  const rows = [
-    { label: 'Easy', n: lc.solved.easy, of: lc.total.easy, color: '#1cbaba' },
-    {
-      label: 'Medium',
-      n: lc.solved.medium,
-      of: lc.total.medium,
-      color: '#ffb800',
-    },
-    { label: 'Hard', n: lc.solved.hard, of: lc.total.hard, color: '#f63737' },
-  ];
   const yearSubs = lc.days
     .filter(
       ([d]) =>
@@ -713,8 +650,8 @@ function LeetCode() {
   return (
     <div className={`${card} p-6`}>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <h3 className="flex items-center gap-2 font-semibold text-zinc-900 dark:text-zinc-50">
-          <SiLeetcode className="text-lg text-amber-500" /> LeetCode
+        <h3 className="flex items-center gap-2 font-medium text-zinc-900 dark:text-zinc-50">
+          <SiLeetcode className="text-zinc-400 dark:text-zinc-500" /> LeetCode
         </h3>
         <ExternalLink
           href={profile.links.leetcode}
@@ -728,34 +665,35 @@ function LeetCode() {
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
             <Ring solved={lc.solved} total={lc.total.all} />
             <div className="flex-1 space-y-3">
-              {rows.map((r) => (
-                <div key={r.label}>
-                  <div className="flex justify-between text-sm">
-                    <span style={{ color: r.color }} className="font-medium">
-                      {r.label}
-                    </span>
-                    <span className="text-zinc-500 tabular-nums">
-                      <span className="font-medium text-zinc-900 dark:text-zinc-100">
-                        {r.n}
-                      </span>{' '}
-                      / {nf.format(r.of)}
-                    </span>
+              {DIFF.map((d) => {
+                const n = lc.solved[d.key];
+                const of = lc.total[d.key];
+                return (
+                  <div key={d.key}>
+                    <div className="flex justify-between text-sm">
+                      <span className="text-zinc-600 dark:text-zinc-400">
+                        {d.label}
+                      </span>
+                      <span className="text-zinc-500 tabular-nums">
+                        <span className="text-zinc-900 dark:text-zinc-100">
+                          {n}
+                        </span>{' '}
+                        / {nf.format(of)}
+                      </span>
+                    </div>
+                    <div className="mt-1 h-1 overflow-hidden rounded-sm bg-zinc-100 dark:bg-zinc-800">
+                      <div
+                        className={`h-full ${d.bar}`}
+                        style={{ width: `${Math.max((n / of) * 100, 1.5)}%` }}
+                      />
+                    </div>
                   </div>
-                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
-                    <div
-                      className="h-full rounded-full"
-                      style={{
-                        width: `${Math.max((r.n / r.of) * 100, 1.5)}%`,
-                        background: r.color,
-                      }}
-                    />
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
-          <div className="mt-6 grid grid-cols-3 gap-4 border-t border-zinc-100 pt-6 dark:border-zinc-800">
-            <StatBox value={`${lc.streak}d`} label="best streak" />
+          <div className="mt-6 grid grid-cols-3 gap-4 border-t border-zinc-900/[0.08] pt-6 dark:border-white/[0.08]">
+            <StatBox value={`${lc.streak} days`} label="best streak" />
             <StatBox value={String(lc.activeDays)} label="active days" />
             <StatBox
               value={nf.format(yearSubs)}
@@ -765,22 +703,22 @@ function LeetCode() {
         </div>
 
         <div className="flex flex-col">
-          <h4 className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
+          <h4 className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
             Recently solved
           </h4>
-          <ul className="mt-2 flex-1 divide-y divide-zinc-100 dark:divide-zinc-800">
+          <ul className="mt-2 flex-1 divide-y divide-zinc-900/[0.06] dark:divide-white/[0.06]">
             {lc.recent.slice(0, 6).map((s) => (
               <li key={s.url + s.date}>
                 <a
                   href={s.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-baseline justify-between gap-3 py-2 text-sm"
+                  className="group flex items-baseline justify-between gap-4 py-2 text-sm"
                 >
-                  <span className="text-zinc-700 group-hover:text-amber-600 dark:text-zinc-300 dark:group-hover:text-amber-400">
+                  <span className="text-zinc-700 transition-colors group-hover:text-emerald-700 dark:text-zinc-300 dark:group-hover:text-emerald-400">
                     {s.title}
                   </span>
-                  <span className="shrink-0 font-mono text-xs text-zinc-400">
+                  <span className="shrink-0 font-mono text-xs text-zinc-500">
                     {shortDate(s.date)}
                   </span>
                 </a>
@@ -788,7 +726,7 @@ function LeetCode() {
             ))}
           </ul>
           {lc.languages.length > 0 && (
-            <p className="mt-3 text-xs text-zinc-500">
+            <p className="mt-4 text-sm text-zinc-500">
               Mostly in{' '}
               {lc.languages
                 .slice(0, 2)
@@ -797,15 +735,6 @@ function LeetCode() {
             </p>
           )}
         </div>
-      </div>
-      <div className="mt-8 border-t border-zinc-100 pt-6 dark:border-zinc-800">
-        <Heatmap
-          days={lc.days}
-          end={end}
-          palette="lc"
-          unit="submission"
-          label={`${yearSubs} LeetCode submissions in the last year`}
-        />
       </div>
     </div>
   );
@@ -816,11 +745,10 @@ function Activity() {
   return (
     <Section
       id="activity"
-      eyebrow="Activity"
-      title="Code & practice"
+      title="Activity"
       aside={
         updated && (
-          <p className="text-xs text-zinc-500">
+          <p className="font-mono text-xs text-zinc-500">
             Updated {shortDate(updated.slice(0, 10))}
           </p>
         )
